@@ -55,3 +55,4 @@
 | Null-registry | 10.5281/zenodo.25057129 | 25057130 |
 | 预印本《When the Auditor Is Wrong》 | 10.5281/zenodo.25078290 | v4 = 25091484 |
 | **Bloom 母带音频存档** | **10.5281/zenodo.25119733** | **v2 = 25124190**（CC BY-NC 4.0，27 文件 1.02GB） |
+- PACKS 工程模块包：概念 DOI 10.5281/zenodo.25142555 → v1.0 = 10.5281/zenodo.25142556（22 文件，CC BY 4.0）

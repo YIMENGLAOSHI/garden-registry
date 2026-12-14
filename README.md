@@ -8,7 +8,7 @@
 > **本仓合并了原 self-audit + evidence-chain 三仓职能**（响应数据分析 2026-12-11：三者结构 Jaccard=1.00 完全同构，分立无价值）。
 
 ## 内容
-- `docs/运营登记.md`：37 仓四态状态机 + 数据现实
+- `docs/运营登记.md`：34 仓四态状态机 + 数据现实
 - `docs/自我审计报告.md`：dogfooding 判定的主张清单（原 garden-self-audit）
 - `docs/数据分析报告-2026-12-11.md`：GitHub API 全仓收割分析
 - `docs/真实链接图.md`：README 内链 Mermaid 图
@@ -29,8 +29,8 @@
 
 ## 归档说明
 
-- [garden-self-audit（已归档）](https://github.com/yimeng2026/garden-registry) → 已归档（archived）
-- [garden-evidence-chain（已归档）](https://github.com/yimeng2026/garden-registry) → 已归档（archived）
+- [garden-self-audit（已归档）](https://github.com/yimeng2026/garden-self-audit) → 已归档（archived）
+- [garden-evidence-chain（已归档）](https://github.com/yimeng2026/garden-evidence-chain) → 已归档（archived）
 
 原 issue/PR/commit 记录永久保留在 GitHub；本仓文档为最新有效版本。
 

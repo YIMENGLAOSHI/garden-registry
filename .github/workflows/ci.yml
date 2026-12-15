@@ -1,8 +1,34 @@
 name: ci
-on: [push]
+on: [push, pull_request]
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo OK
+      - name: structure
+        run: |
+          test -f README.md
+          test -f data/repos.csv
+          test -f data/summary.json
+          test -f evidence/anchors.json
+          test -f docs/运营登记.md
+          echo structure OK
+      - name: data integrity
+        run: |
+          python3 - <<'PY'
+          import csv, json
+          rows = list(csv.DictReader(open("data/repos.csv", encoding="utf-8")))
+          assert rows, "repos.csv empty"
+          need = ["name","n_files","n_commits","n_prs","n_issues","size_kb","stars","forks",
+                  "language","created_at","pushed_at","readme_size","out_links","in_links"]
+          miss = [c for c in need if c not in rows[0]]
+          assert not miss, "repos.csv missing %s" % miss
+          names = [r["name"] for r in rows]
+          assert len(names) == len(set(names)), "duplicate repo names"
+          summary = json.load(open("data/summary.json", encoding="utf-8"))
+          assert isinstance(summary, dict), "summary.json must be an object"
+          anchors = json.load(open("evidence/anchors.json", encoding="utf-8"))
+          for k in ("anchors","verification","falsification"):
+              assert k in anchors, "anchors.json missing %s" % k
+          print("data OK (%d repos)" % len(rows))
+          PY

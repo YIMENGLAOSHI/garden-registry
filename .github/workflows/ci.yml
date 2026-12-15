@@ -32,3 +32,5 @@ jobs:
               assert k in anchors, "anchors.json missing %s" % k
           print("data OK (%d repos)" % len(rows))
           PY
+      - name: registry consistency (repos.csv ↔ summary.json ↔ 运营登记.md)
+        run: python3 tools/verify_registry.py

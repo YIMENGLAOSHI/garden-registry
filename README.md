@@ -34,6 +34,34 @@
 
 原 issue/PR/commit 记录永久保留在 GitHub；本仓文档为最新有效版本。
 
+## 目录说明
+
+| 目录 | 用途 |
+|---|---|
+| `data/` | `repos.csv` 全仓收割数据、`summary.json` 汇总 |
+| `docs/` | 运营登记（四态状态机）、自我审计报告、数据分析报告、真实链接图 |
+| `evidence/` | DOI / commit / PR / audit 锚点 |
+
+## 复现命令
+
+```bash
+# 数据完整性校验（与 CI 一致）
+python3 - <<'PY'
+import csv, json
+rows = list(csv.DictReader(open("data/repos.csv", encoding="utf-8")))
+assert rows, "repos.csv empty"
+need = ["name", "n_files", "n_commits", "language", "pushed_at"]
+assert all(c in rows[0] for c in need), "repos.csv 缺列"
+json.load(open("data/summary.json", encoding="utf-8"))
+anchors = json.load(open("evidence/anchors.json", encoding="utf-8"))
+for k in ("anchors", "verification", "falsification"):
+    assert k in anchors, "anchors.json 缺 %s" % k
+print("data OK (%d repos)" % len(rows))
+PY
+```
+
+未在本机验证：无。
+
 ## 🔗 关联项目（千界花园）
 
 | 项目 | 关系 |

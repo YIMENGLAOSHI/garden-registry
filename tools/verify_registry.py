@@ -12,7 +12,9 @@
    记录版本 / 来源 / 许可 / sha256，且 sha256 与行数对得上 data/repos.csv；
 5. evidence/anchors.json：anchors / verification / falsification 三个键齐全；
 6. docs/运营登记.md：状态表行数 = 标题声明仓数 = 汇总表合计，且汇总表各状态计数
-   与状态表逐行统计一致（四态：open / waiting_data / waiting_external / complete）。
+   与状态表逐行统计一致（四态：open / waiting_data / waiting_external / complete；
+   补录行证据不足时允许显式标记「未定」，但未定行同样必须在汇总表计数并核对一致，
+   不允许把无法核验的仓硬塞进四态）。
 任一不符即以非零码退出。状态表与 repos.csv 的覆盖差异只作 NOTE 打印（两者是不同
 日期的快照，不作为失败条件）。
 
@@ -32,6 +34,8 @@ COLUMNS = ["name", "n_files", "n_commits", "n_prs", "n_issues", "size_kb", "star
 NUMERIC = ["n_files", "n_commits", "n_prs", "n_issues", "size_kb", "stars", "forks",
            "readme_size", "out_links", "in_links"]
 STATES = ["open", "waiting_data", "waiting_external", "complete"]
+# 「未定」不是第五个运营状态，而是补录行证据不足时的显式占位标记（见 docstring 第 6 条）。
+MARKERS = STATES + ["未定"]
 # 枢纽阈值与 tools/harvest_repos.py 一致（docs/数据分析报告-2026-12-11.md：被/引用 ≥6 个仓）
 HUB_MIN = 6
 
@@ -171,14 +175,16 @@ def main():
         tdup = sorted(n for n, c in collections.Counter(tnames).items() if c > 1)
         check(not tdup, "运营登记状态表仓库名重复：%s" % tdup)
         actual = collections.Counter(r[2] for r in state_rows)
-        bad = sorted(set(actual) - set(STATES))
-        check(not bad, "运营登记状态表出现四态之外的状态：%s" % bad)
+        bad = sorted(set(actual) - set(MARKERS))
+        check(not bad, "运营登记状态表出现允许标记（四态/未定）之外的状态：%s" % bad)
         sum_body = section(doc, r"## 汇总")
         sum_rows = table_rows(sum_body) if sum_body is not None else []
         declared_dist = {r[0].strip("* "): int(r[1]) for r in sum_rows}
         check(sum(declared_dist.values()) == declared,
               "运营登记汇总合计 %d ≠ 标题声明 %d" % (sum(declared_dist.values()), declared))
-        for s in STATES:
+        bad_sum = sorted(set(declared_dist) - set(MARKERS))
+        check(not bad_sum, "运营登记汇总表出现允许标记（四态/未定）之外的行：%s" % bad_sum)
+        for s in MARKERS:
             check(declared_dist.get(s, 0) == actual.get(s, 0),
                   "运营登记汇总 %s=%d ≠ 状态表实际 %d"
                   % (s, declared_dist.get(s, 0), actual.get(s, 0)))
@@ -198,7 +204,7 @@ def main():
                       "redundant_pairs": len(summary.get("redundant_pairs", [])),
                       "state_table_rows": len(state_rows),
                       "state_table_by_state": {s: sum(1 for r in state_rows if r[2] == s)
-                                               for s in STATES}}, ensure_ascii=False))
+                                               for s in MARKERS}}, ensure_ascii=False))
     return 0
 
 

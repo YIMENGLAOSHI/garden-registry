@@ -6,8 +6,12 @@
 1. data/repos.csv：必需列、数值列可解析、仓库名去重；
 2. data/summary.json：by_files / sink_hubs / source_hubs / orphans / redundant_pairs
    引用的仓名都必须在 repos.csv 内，且列表内无重复；
-3. evidence/anchors.json：anchors / verification / falsification 三个键齐全；
-4. docs/运营登记.md：状态表行数 = 标题声明仓数 = 汇总表合计，且汇总表各状态计数
+3. data/summary.json 的脚本派生部分必须能由 repos.csv 复算（by_files 排序、枢纽、
+   孤岛、stars/forks 求和、链接图出入度守恒），防止手改生成表体；
+4. data/summary.json 的 snapshot 与 evidence/anchors.json 的 anchors.harvest：
+   记录版本 / 来源 / 许可 / sha256，且 sha256 与行数对得上 data/repos.csv；
+5. evidence/anchors.json：anchors / verification / falsification 三个键齐全；
+6. docs/运营登记.md：状态表行数 = 标题声明仓数 = 汇总表合计，且汇总表各状态计数
    与状态表逐行统计一致（四态：open / waiting_data / waiting_external / complete）。
 任一不符即以非零码退出。状态表与 repos.csv 的覆盖差异只作 NOTE 打印（两者是不同
 日期的快照，不作为失败条件）。
@@ -16,6 +20,7 @@
 """
 import collections
 import csv
+import hashlib
 import json
 import os
 import re
@@ -27,6 +32,8 @@ COLUMNS = ["name", "n_files", "n_commits", "n_prs", "n_issues", "size_kb", "star
 NUMERIC = ["n_files", "n_commits", "n_prs", "n_issues", "size_kb", "stars", "forks",
            "readme_size", "out_links", "in_links"]
 STATES = ["open", "waiting_data", "waiting_external", "complete"]
+# 枢纽阈值与 tools/harvest_repos.py 一致（docs/数据分析报告-2026-12-11.md：被/引用 ≥6 个仓）
+HUB_MIN = 6
 
 errors = []
 
@@ -64,6 +71,8 @@ def section(text, heading_re):
 
 
 def main():
+    with open(os.path.join(ROOT, "data", "repos.csv"), "rb") as f:
+        digest = hashlib.sha256(f.read()).hexdigest()
     with open(os.path.join(ROOT, "data", "repos.csv"), encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     check(bool(rows), "data/repos.csv 为空")
@@ -90,14 +99,62 @@ def main():
         check(len(vals) == len(set(vals)), "summary.json %s 有重复项" % key)
         unknown = sorted(set(vals) - known)
         check(not unknown, "summary.json %s 引用了 repos.csv 之外的仓：%s" % (key, unknown))
+    seen_pairs = set()
     for pair in summary.get("redundant_pairs", []):
         check(len(pair) == 3, "summary.json redundant_pairs 条目长度应为 3：%r" % (pair,))
         unknown = sorted(set(pair[1:]) - known)
         check(not unknown, "summary.json redundant_pairs 引用了 repos.csv 之外的仓：%s" % unknown)
+        if len(pair) == 3:
+            check(pair[0] >= 0.8, "summary.json redundant_pairs 相似度低于 0.8：%r" % (pair,))
+            check(pair[1] < pair[2], "summary.json redundant_pairs 仓对未按仓名升序：%r" % (pair,))
+            check((pair[1], pair[2]) not in seen_pairs,
+                  "summary.json redundant_pairs 重复仓对：%r" % (pair,))
+            seen_pairs.add((pair[1], pair[2]))
+
+    # 脚本派生部分必须能由 repos.csv 复算（tools/harvest_repos.py 的口径）
+    check(summary.get("by_files") == [r["name"] for r in
+                                      sorted(rows, key=lambda r: (-int(r["n_files"]), r["name"]))],
+          "summary.json by_files 与 repos.csv 派生排序（-n_files, name）不一致")
+    check(summary.get("sink_hubs") == sorted(r["name"] for r in rows
+                                             if int(r["in_links"]) >= HUB_MIN),
+          "summary.json sink_hubs 与 in_links >= %d 的派生结果不一致" % HUB_MIN)
+    check(summary.get("source_hubs") == sorted(r["name"] for r in rows
+                                               if int(r["out_links"]) >= HUB_MIN),
+          "summary.json source_hubs 与 out_links >= %d 的派生结果不一致" % HUB_MIN)
+    check(summary.get("orphans") == sorted(r["name"] for r in rows
+                                           if int(r["out_links"]) == 0 and int(r["in_links"]) == 0),
+          "summary.json orphans 与出入度均为 0 的派生结果不一致")
+    check(summary.get("stars") == sum(int(r["stars"]) for r in rows),
+          "summary.json stars 与 repos.csv 求和不一致")
+    check(summary.get("forks") == sum(int(r["forks"]) for r in rows),
+          "summary.json forks 与 repos.csv 求和不一致")
+    total_out = sum(int(r["out_links"]) for r in rows)
+    total_in = sum(int(r["in_links"]) for r in rows)
+    check(total_out == total_in,
+          "repos.csv 链接图不守恒：out_links 合计 %d ≠ in_links 合计 %d" % (total_out, total_in))
+
+    snap = summary.get("snapshot")
+    check(isinstance(snap, dict), "summary.json 缺 snapshot（快照版本/来源/许可/sha256）")
+    if isinstance(snap, dict):
+        for k in ("script", "version", "generated_at", "source", "scope", "license", "rows",
+                  "repos_csv_sha256"):
+            check(snap.get(k) not in (None, ""), "summary.json snapshot 缺 %s" % k)
+        check(snap.get("rows") == len(rows),
+              "summary.json snapshot.rows %r ≠ repos.csv 行数 %d" % (snap.get("rows"), len(rows)))
+        check(snap.get("repos_csv_sha256") == digest,
+              "summary.json snapshot.repos_csv_sha256 与 data/repos.csv 不符")
 
     anchors = load_json("evidence/anchors.json")
     for k in ("anchors", "verification", "falsification"):
         check(k in anchors, "evidence/anchors.json 缺 %s" % k)
+    harvest = (anchors.get("anchors") or {}).get("harvest")
+    check(isinstance(harvest, list) and len(harvest) == 1,
+          "evidence/anchors.json anchors.harvest 应为单条快照锚点")
+    if isinstance(harvest, list) and harvest:
+        check(harvest[0].get("repos_csv_sha256") == digest,
+              "anchors.json anchors.harvest 的 sha256 与 data/repos.csv 不符")
+        check(harvest[0].get("rows") == len(rows),
+              "anchors.json anchors.harvest.rows 与 repos.csv 行数不符")
 
     with open(os.path.join(ROOT, "docs", "运营登记.md"), encoding="utf-8") as f:
         doc = f.read()

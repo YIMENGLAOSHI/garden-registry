@@ -91,6 +91,14 @@
     "audited": 34,
     "tool": "garden-meta-audit v2"
    }
+  ],
+  "harvest": [
+   {
+    "date": "2026-12-16",
+    "source": "GitHub REST API",
+    "rows": 48,
+    "repos_csv_sha256": "ec4c2b20440fc6bf931cf8ff363721209b884ad23068a08699c7373d0e7aa2fa"
+   }
   ]
  },
  "verification": {

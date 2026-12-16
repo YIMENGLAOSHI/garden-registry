@@ -17,16 +17,6 @@
   ],
   [
    1.0,
-   "garden-registry",
-   "garden-templates"
-  ],
-  [
-   1.0,
-   "garden-registry",
-   "garden-self-audit"
-  ],
-  [
-   1.0,
    "garden-qsafe-edge",
    "garden-vo2"
   ],
@@ -52,6 +42,21 @@
   ],
   [
    1.0,
+   "garden-opendata-test",
+   "garden-sindy-null"
+  ],
+  [
+   1.0,
+   "garden-opendata-test",
+   "garden-sim2real"
+  ],
+  [
+   1.0,
+   "garden-opendata-test",
+   "garden-opt-baseline"
+  ],
+  [
+   1.0,
    "garden-medfalsify",
    "garden-sindy-null"
   ],
@@ -67,6 +72,11 @@
   ],
   [
    1.0,
+   "garden-medfalsify",
+   "garden-opendata-test"
+  ],
+  [
+   1.0,
    "garden-matfalsify",
    "garden-sindy-null"
   ],
@@ -79,6 +89,11 @@
    1.0,
    "garden-matfalsify",
    "garden-opt-baseline"
+  ],
+  [
+   1.0,
+   "garden-matfalsify",
+   "garden-opendata-test"
   ],
   [
    1.0,
@@ -99,6 +114,11 @@
    1.0,
    "garden-leakcheck",
    "garden-opt-baseline"
+  ],
+  [
+   1.0,
+   "garden-leakcheck",
+   "garden-opendata-test"
   ],
   [
    1.0,
@@ -124,6 +144,11 @@
    1.0,
    "garden-forecast-null",
    "garden-opt-baseline"
+  ],
+  [
+   1.0,
+   "garden-forecast-null",
+   "garden-opendata-test"
   ],
   [
    1.0,
@@ -142,6 +167,21 @@
   ],
   [
    1.0,
+   "garden-feasibility",
+   "garden-vo2"
+  ],
+  [
+   1.0,
+   "garden-feasibility",
+   "garden-survey"
+  ],
+  [
+   1.0,
+   "garden-feasibility",
+   "garden-qsafe-edge"
+  ],
+  [
+   1.0,
    "garden-entropy-protocol",
    "garden-sindy-null"
   ],
@@ -154,6 +194,11 @@
    1.0,
    "garden-entropy-protocol",
    "garden-opt-baseline"
+  ],
+  [
+   1.0,
+   "garden-entropy-protocol",
+   "garden-opendata-test"
   ],
   [
    1.0,
@@ -187,11 +232,6 @@
   ],
   [
    1.0,
-   "garden-demo",
-   "garden-registry"
-  ],
-  [
-   1.0,
    "garden-crosswalk",
    "garden-templates"
   ],
@@ -199,11 +239,6 @@
    1.0,
    "garden-crosswalk",
    "garden-self-audit"
-  ],
-  [
-   1.0,
-   "garden-crosswalk",
-   "garden-registry"
   ],
   [
    1.0,
@@ -224,6 +259,11 @@
    1.0,
    "garden-contamination",
    "garden-opt-baseline"
+  ],
+  [
+   1.0,
+   "garden-contamination",
+   "garden-opendata-test"
   ],
   [
    1.0,
@@ -273,6 +313,11 @@
   [
    1.0,
    "garden-baserate",
+   "garden-opendata-test"
+  ],
+  [
+   1.0,
+   "garden-baserate",
    "garden-medfalsify"
   ],
   [
@@ -316,9 +361,19 @@
    "garden-qsafe-edge"
   ],
   [
+   1.0,
+   "garden-archive-decision",
+   "garden-feasibility"
+  ],
+  [
    0.89,
    "garden-meta-audit",
    "garden-null-registry"
+  ],
+  [
+   0.89,
+   "garden-audit-live",
+   "garden-meta-audit"
   ],
   [
    0.88,
@@ -337,6 +392,11 @@
   ],
   [
    0.88,
+   "garden-opendata-test",
+   "garden-stage-gate"
+  ],
+  [
+   0.88,
    "garden-nv-char",
    "garden-sindy-null"
   ],
@@ -349,6 +409,11 @@
    0.88,
    "garden-nv-char",
    "garden-opt-baseline"
+  ],
+  [
+   0.88,
+   "garden-nv-char",
+   "garden-opendata-test"
   ],
   [
    0.88,
@@ -367,6 +432,11 @@
   ],
   [
    0.88,
+   "garden-meta-audit",
+   "garden-opendata-test"
+  ],
+  [
+   0.88,
    "garden-memristor",
    "garden-sindy-null"
   ],
@@ -379,6 +449,11 @@
    0.88,
    "garden-memristor",
    "garden-opt-baseline"
+  ],
+  [
+   0.88,
+   "garden-memristor",
+   "garden-opendata-test"
   ],
   [
    0.88,
@@ -494,6 +569,11 @@
    0.88,
    "garden-enclosure",
    "garden-opt-baseline"
+  ],
+  [
+   0.88,
+   "garden-enclosure",
+   "garden-opendata-test"
   ],
   [
    0.88,
@@ -647,6 +727,31 @@
   ],
   [
    0.86,
+   "garden-opendata-test",
+   "garden-xai-falsify"
+  ],
+  [
+   0.86,
+   "garden-opendata-test",
+   "garden-vo2"
+  ],
+  [
+   0.86,
+   "garden-opendata-test",
+   "garden-survey"
+  ],
+  [
+   0.86,
+   "garden-opendata-test",
+   "garden-qsafe-edge"
+  ],
+  [
+   0.86,
+   "garden-opendata-test",
+   "garden-pipeline"
+  ],
+  [
+   0.86,
    "garden-medfalsify",
    "garden-xai-falsify"
   ],
@@ -747,6 +852,46 @@
   ],
   [
    0.86,
+   "garden-feasibility",
+   "garden-sindy-null"
+  ],
+  [
+   0.86,
+   "garden-feasibility",
+   "garden-sim2real"
+  ],
+  [
+   0.86,
+   "garden-feasibility",
+   "garden-opt-baseline"
+  ],
+  [
+   0.86,
+   "garden-feasibility",
+   "garden-opendata-test"
+  ],
+  [
+   0.86,
+   "garden-feasibility",
+   "garden-medfalsify"
+  ],
+  [
+   0.86,
+   "garden-feasibility",
+   "garden-matfalsify"
+  ],
+  [
+   0.86,
+   "garden-feasibility",
+   "garden-leakcheck"
+  ],
+  [
+   0.86,
+   "garden-feasibility",
+   "garden-forecast-null"
+  ],
+  [
+   0.86,
    "garden-entropy-protocol",
    "garden-xai-falsify"
   ],
@@ -772,6 +917,11 @@
   ],
   [
    0.86,
+   "garden-entropy-protocol",
+   "garden-feasibility"
+  ],
+  [
+   0.86,
    "garden-contamination",
    "garden-xai-falsify"
   ],
@@ -797,6 +947,11 @@
   ],
   [
    0.86,
+   "garden-contamination",
+   "garden-feasibility"
+  ],
+  [
+   0.86,
    "garden-baserate",
    "garden-xai-falsify"
   ],
@@ -819,6 +974,11 @@
    0.86,
    "garden-baserate",
    "garden-pipeline"
+  ],
+  [
+   0.86,
+   "garden-baserate",
+   "garden-feasibility"
   ],
   [
    0.86,
@@ -834,6 +994,11 @@
    0.86,
    "garden-archive-decision",
    "garden-opt-baseline"
+  ],
+  [
+   0.86,
+   "garden-archive-decision",
+   "garden-opendata-test"
   ],
   [
    0.86,
@@ -871,36 +1036,6 @@
    "garden-baserate"
   ],
   [
-   0.83,
-   "garden-cases",
-   "garden-xai-falsify"
-  ],
-  [
-   0.83,
-   "garden-cases",
-   "garden-vo2"
-  ],
-  [
-   0.83,
-   "garden-cases",
-   "garden-survey"
-  ],
-  [
-   0.83,
-   "garden-cases",
-   "garden-qsafe-edge"
-  ],
-  [
-   0.83,
-   "garden-cases",
-   "garden-pipeline"
-  ],
-  [
-   0.83,
-   "garden-archive-decision",
-   "garden-cases"
-  ],
-  [
    0.8,
    "garden-fcf",
    "garden-null-registry"
@@ -919,25 +1054,36 @@
    0.8,
    "garden-benchmark",
    "garden-claimcheck"
+  ],
+  [
+   0.8,
+   "garden-audit-live",
+   "garden-null-registry"
   ]
  ],
  "sink_hubs": [
+  "evidence-schema",
   "garden-crosswalk",
   "garden-demo",
   "garden-fcf",
   "garden-gatekeeper",
   "garden-index",
   "garden-memristor",
+  "garden-meta-audit",
   "garden-null-registry",
+  "garden-registry",
   "garden-templates"
  ],
  "source_hubs": [
-  "garden-crosswalk",
+  "garden-audit-live",
+  "garden-claimcheck",
   "garden-demo",
   "garden-fcf",
   "garden-gatekeeper",
+  "garden-imaging-audit",
   "garden-meta-audit",
   "garden-null-registry",
+  "garden-registry",
   "garden-stage-gate",
   "garden-templates"
  ],
@@ -945,14 +1091,26 @@
  "stars": 0,
  "forks": 0,
  "ci_fail": [],
- "ci_none": [
-  "garden-index",
-  "sylva-compile-baseline"
+ "ci_none": [],
+ "ci_pending": [
+  "garden-ecosystem",
+  "garden-evidence-chain",
+  "garden-widgets"
  ],
  "by_files": [
+  "garden-openbim-adapter",
   "evidence-schema",
-  "ria-instruments",
+  "garden-ecosystem",
+  "garden-widgets",
+  "bloom-scores",
   "sylva-compile-baseline",
+  "ria-instruments",
+  "garden-null-registry",
+  "garden-imaging-audit",
+  "garden-cea",
+  "garden-device-briefs",
+  "garden-audit-live",
+  "garden-simulator",
   "garden-meta-audit",
   "garden-claimcheck",
   "garden-contamination",
@@ -969,23 +1127,39 @@
   "garden-nv-char",
   "garden-opt-baseline",
   "garden-baserate",
+  "garden-feasibility",
   "garden-matfalsify",
   "garden-medfalsify",
-  "garden-null-registry",
+  "garden-opendata-test",
   "garden-qsafe-edge",
+  "garden-registry",
   "garden-sindy-null",
   "garden-vo2",
+  "garden-cases",
   "garden-survey",
   "garden-archive-decision",
   "garden-pipeline",
-  "garden-cases",
-  "garden-xai-falsify",
   "garden-index",
+  "garden-xai-falsify",
+  "garden-templates",
   "garden-crosswalk",
   "garden-demo",
   "garden-evidence-chain",
-  "garden-registry",
-  "garden-self-audit",
-  "garden-templates"
- ]
+  "garden-self-audit"
+ ],
+ "snapshot": {
+  "script": "tools/harvest_repos.py",
+  "version": "1.0.0",
+  "generated_at": "2026-12-16T03:48:04Z",
+  "source": "GitHub REST API（api.github.com，公开仓库元数据）",
+  "scope": "owner=yimeng2026；名称前缀 garden + 既有 repos.csv 已纳管仓",
+  "license": "MIT（本仓 LICENSE；数据为公开仓库元数据的派生快照）",
+  "rows": 48,
+  "repos_csv_sha256": "ec4c2b20440fc6bf931cf8ff363721209b884ad23068a08699c7373d0e7aa2fa",
+  "unverified": [
+   "garden-ecosystem: 默认分支 HEAD 的 check-runs 未全部完成，CI 结论未取得",
+   "garden-evidence-chain: 默认分支 HEAD 的 check-runs 未全部完成，CI 结论未取得",
+   "garden-widgets: 默认分支 HEAD 的 check-runs 未全部完成，CI 结论未取得"
+  ]
+ }
 }

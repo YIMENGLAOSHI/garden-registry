@@ -2,8 +2,8 @@
 
 
 > [!NOTE]
-> **📌 仓库状态** · 🟢 活跃 · `Markdown` · 最近推送 2026-12-16 · 43 次提交 · **门户与治理**
-> 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/yimeng2026/garden-registry)
+> **📌 仓库状态** · 🟢 活跃 · `Markdown` · 最近推送 2026-12-25 · 提交历史见 [commits](https://github.com/YIMENGLAOSHI/garden-registry/commits/main) · **门户与治理**
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
 
 > **本仓合并了原 self-audit + evidence-chain 三仓职能**（响应数据分析 2026-12-11：三者结构 Jaccard=1.00 完全同构，分立无价值）。
 
@@ -29,8 +29,8 @@
 
 ## 归档说明
 
-- [garden-self-audit（已归档）](https://github.com/yimeng2026/garden-self-audit) → 已归档（archived）
-- [garden-evidence-chain（已归档）](https://github.com/yimeng2026/garden-evidence-chain) → 已归档（archived）
+- [garden-self-audit（已归档）](https://github.com/YIMENGLAOSHI/garden-self-audit) → 已归档（archived）
+- [garden-evidence-chain（已归档）](https://github.com/YIMENGLAOSHI/garden-evidence-chain) → 已归档（archived）
 
 原 issue/PR/commit 记录永久保留在 GitHub；本仓文档为最新有效版本。
 
@@ -66,14 +66,14 @@ PY
 
 | 项目 | 关系 |
 |---|---|
-| [garden-meta-audit](https://github.com/yimeng2026/garden-meta-audit) | 元审计 |
-| [garden-index](https://github.com/yimeng2026/garden-index) | 总目录 |
+| [garden-meta-audit](https://github.com/YIMENGLAOSHI/garden-meta-audit) | 元审计 |
+| [garden-index](https://github.com/YIMENGLAOSHI/garden-index) | 总目录 |
 
-**完整目录**：[garden-index](https://github.com/yimeng2026/garden-index)
+**完整目录**：[garden-index](https://github.com/YIMENGLAOSHI/garden-index)
 
 ---
 
-**跨线连接层**：[映射表](https://github.com/yimeng2026/garden-crosswalk) · [领域模板](https://github.com/yimeng2026/garden-templates) · [端到端演示](https://github.com/yimeng2026/garden-demo) · [总索引](https://github.com/yimeng2026/garden-index)
+**跨线连接层**：[映射表](https://github.com/YIMENGLAOSHI/garden-crosswalk) · [领域模板](https://github.com/YIMENGLAOSHI/garden-templates) · [端到端演示](https://github.com/YIMENGLAOSHI/garden-demo) · [总索引](https://github.com/YIMENGLAOSHI/garden-index)
 
 ## 外部存档 DOI（与 docs/真实链接图.md 同步；2026-12-12 核对自 Zenodo 实取清单）
 

@@ -1,0 +1,28 @@
+{
+  "_comment": "示例：numeric 门通过、audit 门失败，判定 reproduced=false / gate=numeric_only",
+  "paper": "example-paper-2026",
+  "numeric_match": {
+    "target_metrics": [
+      "speedup",
+      "accuracy"
+    ],
+    "tolerance": 0.02,
+    "achieved": true
+  },
+  "execution_audit": {
+    "auditor": "manual",
+    "auditor_metrics": {
+      "precision": null,
+      "recall": null
+    },
+    "log_ok": false,
+    "mtime_ok": false,
+    "hash_ok": true,
+    "provenance_ok": false
+  },
+  "artifact": {
+    "rra": false,
+    "ambiguity_records": 0,
+    "launch_scripts": 0
+  }
+}
